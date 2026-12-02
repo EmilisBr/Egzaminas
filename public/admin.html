@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpdesk admin</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="container py-3 border-bottom d-flex justify-content-between align-items-center">
+    <a class="text-dark text-decoration-none fw-semibold" href="/">Helpdesk admin</a>
+    <a href="/">Public helpdesk</a>
+  </header>
+
+  <main class="container py-3">
+    <div id="notice" class="alert d-none" role="status"></div>
+    <section id="login-section" class="card card-body mx-auto admin-login">
+      <h1 class="h4">Administrator sign in</h1>
+      <form id="login-form">
+        <label class="form-label" for="login-email">Email</label>
+        <input class="form-control mb-3" id="login-email" type="email" autocomplete="username" required>
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-control mb-3" id="login-password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+      <p class="mt-3 mb-0 small">First administrator? <a href="/admin-register.html">Open one-time setup</a></p>
+    </section>
+
+    <section id="dashboard" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h1 class="h3 mb-1">Requests</h1>
+          <p id="admin-name" class="text-secondary mb-0"></p>
+        </div>
+        <button id="logout-button" class="btn btn-outline-secondary" type="button">Sign out</button>
+      </div>
+
+      <div id="questions-list" class="vstack gap-3"></div>
+    </section>
+  </main>
+</body>
+</html>

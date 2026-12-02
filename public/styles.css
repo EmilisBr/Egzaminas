@@ -1,0 +1,39 @@
+body {
+  min-height: 100vh;
+  background: #fff;
+  color: #222;
+}
+
+main.container {
+  max-width: 900px;
+}
+
+.card {
+  border-color: #ddd;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.admin-login {
+  max-width: 32rem;
+}
+
+.btn-primary {
+  background: #555;
+  border-color: #555;
+}
+
+.btn-outline-primary {
+  color: #444;
+  border-color: #aaa;
+}
+
+.btn-outline-primary:hover {
+  background: #eee;
+  border-color: #aaa;
+  color: #222;
+}
+
+textarea {
+  resize: vertical;
+}

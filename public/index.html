@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpdesk</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="container py-3 border-bottom d-flex justify-content-between align-items-center">
+    <a class="text-dark text-decoration-none fw-semibold" href="/">Helpdesk</a>
+    <a href="/admin.html">Admin sign in</a>
+  </header>
+
+  <main class="container py-3">
+    <section class="mb-4">
+      <h1 class="h2">Submit a request</h1>
+    </section>
+
+    <div id="notice" class="alert d-none" role="status"></div>
+
+    <section id="auth-section" class="row g-3 mb-4">
+      <div class="col-md-6">
+        <form id="login-form" class="card card-body h-100">
+          <h2 class="h5">Sign in</h2>
+          <label class="form-label" for="login-email">Email</label>
+          <input class="form-control mb-3" id="login-email" type="email" autocomplete="email" required>
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-control mb-3" id="login-password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <form id="register-form" class="card card-body h-100">
+          <h2 class="h5">Create a client account</h2>
+          <label class="form-label" for="register-name">Name</label>
+          <input class="form-control mb-3" id="register-name" minlength="2" maxlength="80" autocomplete="name" required>
+          <label class="form-label" for="register-email">Email</label>
+          <input class="form-control mb-3" id="register-email" type="email" autocomplete="email" required>
+          <label class="form-label" for="register-password">Password (at least 8 characters)</label>
+          <input class="form-control mb-3" id="register-password" type="password" minlength="8" autocomplete="new-password" required>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="account-section" class="card card-body mb-4 d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h2 class="h5 mb-1">Your account</h2>
+          <span id="account-name" class="text-secondary"></span>
+        </div>
+        <div class="d-flex gap-2">
+          <a id="admin-link" class="btn btn-outline-primary btn-sm d-none" href="/admin.html">Open admin dashboard</a>
+          <button id="logout-button" class="btn btn-outline-secondary btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+      <form id="request-form" class="border-top pt-3">
+        <h3 class="h6">Send a question or complaint</h3>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="request-type">Request type</label>
+            <select class="form-select" id="request-type">
+              <option value="question">Question</option>
+              <option value="complaint">Complaint</option>
+            </select>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label" for="request-category">Category</label>
+            <select class="form-select" id="request-category"></select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="request-title">Title</label>
+            <input class="form-control" id="request-title" minlength="4" maxlength="160" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="request-body">Details</label>
+            <textarea class="form-control" id="request-body" rows="4" minlength="10" maxlength="5000" required></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Submit request</button>
+          </div>
+        </div>
+      </form>
+      <div class="border-top mt-4 pt-3">
+        <h3 class="h6">Your requests</h3>
+        <div id="my-questions" class="list-group"></div>
+      </div>
+    </section>
+
+    <section class="card card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <div>
+          <h2 class="h4 mb-1">Published answers</h2>
+          <p class="text-secondary mb-0">Use the filters to find an answer.</p>
+        </div>
+        <form id="search-form" class="row g-2">
+          <div class="col-sm">
+            <label class="visually-hidden" for="search-text">Search</label>
+            <input class="form-control" id="search-text" placeholder="Search answers">
+          </div>
+          <div class="col-sm">
+            <label class="visually-hidden" for="filter-category">Filter by category</label>
+            <select class="form-select" id="filter-category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+      <div id="faq-list" class="vstack gap-3"></div>
+    </section>
+  </main>
+</body>
+</html>
